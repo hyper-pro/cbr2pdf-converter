@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBR2PDF — Comic Book to PDF Converter</title>
+  <meta name="description" content="Offline CBR, CBZ, CB7 comic book to PDF converter. Fast, private, no uploads required." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Libraries via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Unarchiver.js for ZIP and RAR/CBR support entirely client-side -->
+  <script src="https://xenova.github.io/unarchiver.js/dist/unarchiver.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="26" rx="3" fill="url(#grad1)" />
+            <rect x="8" y="2" width="20" height="26" rx="3" fill="url(#grad2)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5" />
+            <path d="M13 11h8M13 15h8M13 19h5" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="26" cy="26" r="5" fill="#FF6B6B" />
+            <path d="M24 26l1.5 1.5L28 24" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="grad1" x1="2" y1="4" x2="22" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C63FF" />
+                <stop offset="1" stop-color="#3B2FC9" />
+              </linearGradient>
+              <linearGradient id="grad2" x1="8" y1="2" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B84FF" />
+                <stop offset="1" stop-color="#5B4FE8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">CBR<span class="accent">2</span>PDF</span>
+          <span class="logo-sub">Comic Converter</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Offline Ready
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="main">
+    <section class="hero">
+      <div class="hero-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#FFD93D" stroke="#FFD93D" stroke-width="1" stroke-linejoin="round"/></svg>
+        100% Offline — Your files never leave your device
+      </div>
+      <h1 class="hero-title">
+        Comic Books to<br />
+        <span class="gradient-text">Beautiful PDFs</span>
+      </h1>
+      <p class="hero-desc">
+        Convert CBR, CBZ, CB7, and ZIP files to PDF — instant, private, offline.
+      </p>
+
+      <!-- Supported formats -->
+      <div class="formats-row">
+        <span class="format-chip cbr">CBR</span>
+        <span class="arrow">→</span>
+        <span class="format-chip cbz">CBZ</span>
+        <span class="arrow">→</span>
+        <span class="format-chip cb7">CB7</span>
+        <span class="arrow">→</span>
+        <span class="format-chip zip">ZIP</span>
+        <span class="arrow big-arrow">⟹</span>
+        <span class="format-chip pdf">PDF</span>
+      </div>
+    </section>
+
+    <!-- Drop Zone -->
+    <section class="drop-section">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-inner">
+          <div class="drop-icon-wrap">
+            <div class="drop-icon-ring"></div>
+            <svg class="drop-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="10" width="36" height="46" rx="5" fill="url(#dg1)" opacity="0.9" />
+              <rect x="16" y="6" width="36" height="46" rx="5" fill="url(#dg2)" />
+              <path d="M24 26h14M24 32h14M24 38h9" stroke="white" stroke-width="2" stroke-linecap="round" />
+              <circle cx="46" cy="46" r="12" fill="url(#dg3)" />
+              <path d="M46 40v12M40 46h12" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="dg1" x1="8" y1="10" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A78BFA" />
+                  <stop offset="1" stop-color="#7C3AED" />
+                </linearGradient>
+                <linearGradient id="dg2" x1="16" y1="6" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C4B5FD" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+                <linearGradient id="dg3" x1="34" y1="34" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34D399" />
+                  <stop offset="1" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h2 class="drop-title">Drag & drop your file here</h2>
+          <p class="drop-sub">Supports CBR, CBZ, CB7, ZIP files</p>
+          <button class="btn-select" id="btnSelect">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M8 8l4-4 4 4M12 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Select File
+          </button>
+          <input type="file" id="fileInput" accept=".cbr,.cbz,.cb7,.zip" multiple hidden />
+        </div>
+        <div class="drop-hover-overlay">
+          <div class="drop-hover-text">Release to Load</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Panel -->
+    <section class="settings-panel" id="settingsPanel" style="display:none">
+      <h3 class="settings-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+        PDF Settings
+      </h3>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label for="pdfQuality">Image Quality</label>
+          <div class="range-wrap">
+            <input type="range" id="pdfQuality" min="0.3" max="1" step="0.05" value="0.85" />
+            <span class="range-val" id="qualityVal">85%</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label for="pageSize">PDF Page Size</label>
+          <select id="pageSize">
+            <option value="auto">Auto (Fit to Image)</option>
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="a5">A5</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="pdfMargin">Margin</label>
+          <select id="pdfMargin">
+            <option value="0">None (0mm)</option>
+            <option value="5">Small (5mm)</option>
+            <option value="10">Medium (10mm)</option>
+            <option value="15">Large (15mm)</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="pageOrder">Page Order</label>
+          <select id="pageOrder">
+            <option value="asc">A → Z (Normal)</option>
+            <option value="desc">Z → A (Reverse)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- File List Section -->
+    <section class="file-section" id="fileSection" style="display:none">
+      <div class="files-list-container">
+        <h3 class="preview-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Selected Files (<span id="fileCountText">0</span>)
+        </h3>
+        <div class="files-list" id="filesList">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Convert Button -->
+      <div class="convert-section">
+        <button class="btn-convert" id="btnConvert">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7l3-7z" fill="currentColor"/></svg>
+          Convert & Download All
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section" id="progressSection" style="display:none">
+      <div class="progress-card">
+        <div class="progress-icon-anim">
+          <svg class="spin-icon" viewBox="0 0 50 50" width="60" height="60">
+            <circle cx="25" cy="25" r="20" fill="none" stroke="url(#pg1)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 28" />
+            <defs>
+              <linearGradient id="pg1" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h3 class="progress-label" id="progressLabel">Processing images...</h3>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <p class="progress-sub" id="progressSub">Please wait</p>
+      </div>
+    </section>
+
+    <!-- Success Section -->
+    <section class="success-section" id="successSection" style="display:none">
+      <div class="success-card">
+        <div class="success-icon">
+          <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+            <circle cx="40" cy="40" r="38" fill="url(#sg1)" />
+            <path d="M24 40l10 10 22-22" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="sg1" x1="2" y1="2" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34D399"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h3 class="success-title">Conversion Complete!</h3>
+        <p class="success-sub" id="successSub">Your files are ready</p>
+        <div class="success-actions">
+          <button class="btn-again" id="btnAgain">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Convert More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Row -->
+    <section class="features-section">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h4>100% Private</h4>
+        <p>Your files are never uploaded to any server. Everything is processed locally in your browser.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>Super Fast</h4>
+        <p>Uses WebAssembly client-side technology to process archives and images in seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h4>All Devices</h4>
+        <p>Works on any device — desktop, tablet, or mobile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h4>High Quality</h4>
+        <p>Maintains the original image quality when generating the PDF.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Error Toast -->
+  <div class="toast" id="errorToast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#FF6B6B" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"/></svg>
+    <span id="toastMsg">An error occurred</span>
+  </div>
+
+  <footer class="footer">
+    <p>CBR2PDF — 100% Offline Comic Book Converter &nbsp;·&nbsp; Privacy Secured</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
